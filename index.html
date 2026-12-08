@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisha Ji · Nanjing University</title>
+<meta name="description" content="Lisha Ji, undergraduate student at Nanjing University. Interested in multimodal LLM agents and efficient multimodal LLMs.">
+<style>
+  :root {
+    --ink: #24262b;
+    --text: #3c4048;
+    --muted: #6d727c;
+    --line: #e9e6ef;
+    --accent: #5b2a86;        /* Nanjing University purple, deepened */
+    --accent-2: #8a5cb8;
+    --accent-soft: #f3eef9;
+    --card: #ffffff;
+    --bg: #fbfaFD;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(36, 20, 60, .04), 0 8px 28px rgba(36, 20, 60, .07);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0; color: var(--text); font-family: var(--sans); font-size: 16.5px; line-height: 1.7;
+    background:
+      radial-gradient(1200px 420px at 15% -10%, #efe6f8 0%, rgba(239,230,248,0) 70%),
+      radial-gradient(900px 360px at 95% 0%, #e9f0fb 0%, rgba(233,240,251,0) 65%),
+      var(--bg);
+    background-repeat: no-repeat;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- header ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251, 250, 253, .78);
+    backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid rgba(233, 230, 239, .8);
+  }
+  .topbar nav {
+    max-width: 1120px; margin: 0 auto; padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--ink); letter-spacing: .2px; }
+  .brand:hover { text-decoration: none; }
+  .navlinks { display: flex; gap: 26px; align-items: center; font-size: 15px; }
+  .navlinks a { color: var(--muted); }
+  .navlinks a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---------- layout ---------- */
+  .wrap {
+    max-width: 1120px; margin: 0 auto; padding: 40px 28px 56px;
+    display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 44px; align-items: start;
+  }
+
+  /* ---------- profile card ---------- */
+  .profile {
+    position: sticky; top: 92px;
+    background: var(--card); border-radius: 24px; box-shadow: var(--shadow);
+    padding: 28px 26px 24px; text-align: center;
+  }
+  .portrait { width: 180px; margin: 0 auto; }
+  .portrait img {
+    display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%;
+    border-radius: 50%; box-shadow: 0 6px 20px rgba(36, 20, 60, .12);
+  }
+  .profile h1 { font-family: var(--serif); font-size: 28px; color: var(--ink); margin: 18px 0 6px; letter-spacing: .3px; }
+  .profile .role { font-size: 14.5px; color: var(--text); margin: 0 0 18px; line-height: 1.55; }
+  .info { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: left; font-size: 14.5px; }
+  .info li { display: flex; align-items: center; gap: 12px; margin: 9px 0; color: var(--text); }
+  .info svg { width: 16px; height: 16px; flex: none; fill: var(--accent); opacity: .9; }
+  .info a { color: var(--text); word-break: break-all; }
+  .info a:hover { color: var(--accent); }
+
+  /* ---------- content ---------- */
+  .eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--accent-2);
+    margin: 0 0 4px;
+  }
+  h2 { font-family: var(--serif); font-size: 30px; color: var(--ink); margin: 0 0 16px; line-height: 1.25; }
+  section { margin-bottom: 48px; }
+  section p { margin: 0 0 14px; }
+
+
+  .callout {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f6f0fc, #f2f6fd);
+    border: 1px solid #e6dcf2; border-radius: 14px; padding: 14px 18px; color: var(--ink); font-weight: 600;
+  }
+  .callout svg { width: 22px; height: 22px; flex: none; fill: var(--accent); margin-top: 2px; }
+
+  /* publication card */
+  .pub {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 28px;
+  }
+  .pub-fig { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff;
+    margin: 4px 0 16px; padding: 10px 14px; }
+  .pub-fig img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
+  .pub-fig:hover img { transform: scale(1.015); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 6px; letter-spacing: .3px; }
+  .badge.venue { background: var(--accent); color: #fff; }
+  .badge.cofirst { background: var(--accent-soft); color: var(--accent); }
+  .pub-title { font-family: var(--serif); font-size: 19.5px; font-weight: 700; color: var(--ink); line-height: 1.4; margin: 0 0 8px; }
+  .authors { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+  .authors .me { color: var(--ink); font-weight: 700; border-bottom: 2px solid #cdb7e6; }
+  .tldr { font-size: 15px; margin: 0 0 14px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px; border: 1px solid #dccdee; color: var(--accent); background: #fff;
+  }
+  .btn:hover { background: var(--accent-soft); text-decoration: none; }
+  .btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* experience timeline */
+  .timeline { position: relative; margin: 0; padding: 0 0 0 26px; list-style: none; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent-2), #e7dcf3); border-radius: 2px; }
+  .timeline > li { position: relative; margin-bottom: 22px; }
+  .timeline > li::before {
+    content: ""; position: absolute; left: -26px; top: 22px; width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--accent);
+  }
+  .exp {
+    display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 20px; align-items: center;
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px;
+  }
+  .exp.noimg { grid-template-columns: 1fr; }
+  .exp .when { font-size: 13px; font-weight: 700; color: var(--accent-2); letter-spacing: .6px; text-transform: uppercase; }
+  .exp h3 { font-family: var(--serif); font-size: 18.5px; color: var(--ink); margin: 2px 0 2px; line-height: 1.35; }
+  .exp .where { font-size: 14.5px; color: var(--muted); margin-bottom: 8px; }
+  .exp p { font-size: 15px; margin: 0 0 4px; }
+  .exp img { width: 100%; border-radius: 12px; display: block; aspect-ratio: 16 / 10; object-fit: cover; }
+
+  footer { text-align: center; color: #9a9ea6; font-size: 13px; padding: 8px 0 36px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 24px; }
+    .profile { position: static; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .topbar nav { padding: 12px 18px; }
+    .navlinks { gap: 14px; font-size: 14px; }
+    .wrap { padding: 20px 16px 40px; }
+    h2 { font-size: 26px; }
+    .exp { grid-template-columns: minmax(0, 1fr); }
+    .pub { padding: 18px; }
+    .pub-fig { padding: 6px; }
+    .exp img { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav>
+    <a class="brand" href="#">Lisha Ji</a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap">
+  <!-- ===== profile card ===== -->
+  <aside class="profile">
+    <div class="portrait"><img src="avatar.jpg" alt="Portrait of Lisha Ji"></div>
+    <h1>Lisha Ji</h1>
+    <p class="role">Undergraduate Student<br><a href="https://is.nju.edu.cn/">School of Intelligence Science and Technology</a><br>Nanjing University</p>
+    <ul class="info">
+      <li>
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M192 0C86 0 0 86 0 192c0 77.4 27 99 172.3 309.7a24 24 0 0 0 39.4 0C357 291 384 269.4 384 192 384 86 298 0 192 0zm0 272a80 80 0 1 1 0-160 80 80 0 0 1 0 160z"/></svg>
+        <span>Suzhou, China</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l217.6 163.2a32 32 0 0 0 38.4 0L492.8 150.4A48 48 0 0 0 464 64H48zM0 176v208c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V176L294.4 339.2a64 64 0 0 1-76.8 0L0 176z"/></svg>
+        <a href="mailto:lisha.ji@smail.nju.edu.cn">lisha.ji@smail.nju.edu.cn</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <a href="https://github.com/lisa660">github.com/lisa660</a>
+      </li>
+      <!-- Google Scholar: uncomment and replace the link when available
+      <li>
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 32 0 224h96c0 88 72 160 160 160s160-72 160-160h96L256 32zm0 288a96 96 0 1 1 0-192 96 96 0 0 1 0 192z"/></svg>
+        <a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a>
+      </li>
+      -->
+    </ul>
+  </aside>
+
+  <!-- ===== main ===== -->
+  <main>
+    <section id="about">
+      <p class="eyebrow">About</p>
+      <h2>Hi, I'm Lisha Ji</h2>
+      <p>
+        I am a third-year undergraduate student in the
+        <a href="https://is.nju.edu.cn/">School of Intelligence Science and Technology</a> at Nanjing University. I am currently a member of the Visual Enhancement Group, advised by
+        <a href="https://cszn.github.io/">Prof. Kai Zhang</a>.
+      </p>
+      <p>
+        Previously, as a co-first author, I worked on <strong>CATR</strong>, a training-free method for 2-bit KV cache
+        quantization of vision-language models. It decides which tokens should share a quantization scale by
+        their effect on the attention output after bias correction.
+      </p>
+      <p>Going forward, I hope to work on multimodal LLM agents and efficient multimodal LLMs.</p>
+      <div class="callout">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 0a256 256 0 1 0 0 512 256 256 0 0 0 0-512zm0 112a32 32 0 1 1 0 64 32 32 0 0 1 0-64zm40 288h-80a16 16 0 0 1 0-32h16v-96h-16a16 16 0 0 1 0-32h48a16 16 0 0 1 16 16v112h16a16 16 0 0 1 0 32z"/></svg>
+        <span>I am applying for PhD programs for Fall 2028. Please feel free to reach out!</span>
+      </div>
+    </section>
+
+    <section id="publications">
+      <p class="eyebrow">Research</p>
+      <h2>Publications</h2>
+      <article class="pub">
+        <div class="badges">
+          <span class="badge venue">Under Review</span>
+          <span class="badge cofirst">Co-first Author</span>
+        </div>
+        <h3 class="pub-title">Who Should Share a Scale? Correction-Aware Token Regrouping for Multimodal KV Cache Quantization</h3>
+        <p class="authors">Yangchengyu Zhou*, Yuhang Zhou*, <span class="me">Lisha Ji*</span>, Zhiping Wu, Wenbin Li</p>
+        <a class="pub-fig" href="images/catr_fig1.png" target="_blank" rel="noopener">
+          <img src="images/catr_fig1.png" alt="CATR motivation: attention-output error of arrival-order blocks versus CATR, and average accuracy versus effective KV cache bitwidth on Qwen3-VL-2B and Qwen3-VL-4B">
+        </a>
+        <p class="tldr">
+          Regrouping tokens by their effect on the corrected attention output removes the error spikes of
+          arrival-order blocks. Without training or calibration data, CATR uses 14–25% fewer effective KV bits
+          than prior methods at comparable or higher accuracy across multiple vision-language models.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://arxiv.org/abs/2612.04275">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zm192 0v128h128L256 0z"/></svg>
+            Paper
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <p class="eyebrow">Experience</p>
+      <h2>Experience</h2>
+      <ul class="timeline">
+        <li>
+          <div class="exp noimg">
+            <div>
+              <div class="when">Aug 2026 · Munich, Germany</div>
+              <h3>TUMint FutureTech Summer School</h3>
+              <div class="where">Technical University of Munich</div>
+              <p>Topic: Innovative Practices in Smart Energy and Sustainable Development.</p>
+              <p>Funded by the 2026 Kunpeng Program (Jiangsu Outstanding Undergraduate Overseas Summer Internship Scholarship).</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="exp noimg">
+            <div>
+              <div class="when">Sep 2025 – Present · Suzhou, China</div>
+              <h3>Visual Enhancement Group, Nanjing University</h3>
+              <div class="where">Undergraduate Researcher · Advisor: <a href="https://cszn.github.io/">Prof. Kai Zhang</a></div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>© 2026 Lisha Ji · Last updated December 2026</footer>
+
+</body>
+</html>
